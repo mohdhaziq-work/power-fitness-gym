@@ -3,88 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programs & Live Weekly Schedule — Power Fitness</title>
+  <title>Timetable &amp; Programs | Power Fitness, Lucknow</title>
+  <meta name="description" content="Weekly coached strength, turf conditioning, boxing and mobility class timetable at Power Fitness." />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-row">
+    <div class="wrap header-bar">
       <a href="../index.html" class="brand">
-        <span class="brand-mark">PF</span>
-        <span><span class="brand-name">Power Fitness</span><span class="brand-sub">Athletic Performance Club</span></span>
+        <span class="brand-word">Power Fitness</span>
+        <span class="brand-loc">Vibhuti Khand</span>
       </a>
-      <ul class="nav-links" data-nav-links>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="programs.html" class="active">Programs & Schedule</a></li>
-        <li><a href="pricing.html">Membership & Trial</a></li>
-        <li><a href="bmi.html">BMI & Macro Calc</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="pricing.html" class="btn btn-primary btn-sm">Free 3-Day Pass</a>
-        <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html">Club</a></li>
+          <li><a href="programs.html" class="active">Timetable</a></li>
+          <li><a href="pricing.html">Membership</a></li>
+          <li><a href="bmi.html">Macro Calc</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="pricing.html#trial" class="btn btn-red btn-sm">3-Day Pass</a>
+        <button type="button" class="mobile-btn" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
       </div>
+    </div>
+    <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
+      <a href="../index.html">Club Overview</a>
+      <a href="programs.html">Programs and Weekly Timetable</a>
+      <a href="pricing.html">Membership and 3-Day Pass</a>
+      <a href="bmi.html">BMI and Macro Worksheet</a>
     </div>
   </header>
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="tag tag-dark">Coach-Led Training</span>
-      <h1 class="display-title" style="margin-top:8px;">Programs & Live Weekly Schedule</h1>
-      <p>Filter sessions by day or discipline and reserve your class spot in a single tap.</p>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="h-poster">Weekly Timetable</h1>
+      <p>Filter sessions by day or discipline. Every class is capped at sixteen participants so coaches can correct form.</p>
     </div>
   </section>
 
-  <main class="section-sm">
-    <div class="container">
-      <div class="grid-3" style="margin-bottom:44px;">
-        <article class="card">
-          <span class="tag tag-orange" style="width:fit-content;">Strength</span>
-          <h3 class="card-title">Hypertrophy Forge</h3>
-          <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Structured 12-week progressive overload with barbell tracking and form coaching.</p>
-          <ul class="check-list"><li>4–5 sessions/week</li><li>Monthly strength benchmarks</li><li>Form video check-ins</li></ul>
-        </article>
-        <article class="card">
-          <span class="tag tag-lime" style="width:fit-content;">Fat Loss</span>
-          <h3 class="card-title">Metabolic Shred HIIT</h3>
-          <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">High-output turf circuits + sustainable Indian macro targets that actually stick.</p>
-          <ul class="check-list"><li>45-minute intense turf blocks</li><li>Bi-weekly InBody scan</li><li>Zero crash dieting</li></ul>
-        </article>
-        <article class="card">
-          <span class="tag tag-orange" style="width:fit-content;">Combat & Mobility</span>
-          <h3 class="card-title">Fight Fit Boxing</h3>
-          <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Pad work, heavy bag intervals, footwork drills & core conditioning for stress relief.</p>
-          <ul class="check-list"><li>Gloves & wraps available</li><li>Beginner-friendly scaling</li><li>650+ kcal avg burn</li></ul>
-        </article>
+  <main class="section">
+    <div class="wrap">
+      <div class="seg-bar" style="margin-bottom:16px;" role="group" aria-label="Filter by day">
+        <button type="button" class="seg active" data-day="All">All Days</button>
+        <button type="button" class="seg" data-day="Mon">Mon</button>
+        <button type="button" class="seg" data-day="Tue">Tue</button>
+        <button type="button" class="seg" data-day="Wed">Wed</button>
+        <button type="button" class="seg" data-day="Thu">Thu</button>
+        <button type="button" class="seg" data-day="Fri">Fri</button>
+        <button type="button" class="seg" data-day="Sat">Sat</button>
+        <button type="button" class="seg" data-day="Sun">Sun</button>
       </div>
 
-      <h2 class="section-title" style="margin-bottom:18px;">Live Weekly Class Timetable</h2>
-      <div class="chip-group" style="margin-bottom:12px;">
-        <button type="button" class="chip active" data-day="All">All Days</button>
-        <button type="button" class="chip" data-day="Mon">Mon</button>
-        <button type="button" class="chip" data-day="Tue">Tue</button>
-        <button type="button" class="chip" data-day="Wed">Wed</button>
-        <button type="button" class="chip" data-day="Thu">Thu</button>
-        <button type="button" class="chip" data-day="Fri">Fri</button>
-        <button type="button" class="chip" data-day="Sat">Sat</button>
-        <button type="button" class="chip" data-day="Sun">Sun</button>
-      </div>
-      <div class="chip-group" style="margin-bottom:22px;">
-        <button type="button" class="chip active" data-cat="All">All Styles</button>
-        <button type="button" class="chip" data-cat="Strength">Strength</button>
-        <button type="button" class="chip" data-cat="HIIT">HIIT</button>
-        <button type="button" class="chip" data-cat="Boxing">Boxing</button>
-        <button type="button" class="chip" data-cat="Mobility">Mobility</button>
+      <div class="seg-bar" style="margin-bottom:32px;" role="group" aria-label="Filter by discipline">
+        <button type="button" class="seg active" data-cat="All">All Disciplines</button>
+        <button type="button" class="seg" data-cat="Strength">Strength</button>
+        <button type="button" class="seg" data-cat="HIIT">HIIT</button>
+        <button type="button" class="seg" data-cat="Boxing">Boxing</button>
+        <button type="button" class="seg" data-cat="Mobility">Mobility</button>
       </div>
 
-      <div id="schedule-list" style="display:grid;gap:12px;" aria-live="polite"></div>
+      <div id="club-timetable" class="timetable" aria-live="polite"></div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
-        <span>© 2026 Power Fitness Club · Interactive Concept Demo</span>
-        <a href="https://mohdhaziq-portfolio.vercel.app" target="_blank" rel="noopener" class="demo-pill">Crafted by Mohd Haziq ↗</a>
+    <div class="wrap">
+      <div class="footer-bar" style="padding-top:0;">
+        <span>POWER FITNESS CLUB (CONCEPT DEMONSTRATION)</span>
+        <a href="https://mohdhaziq-portfolio.vercel.app" target="_blank" rel="noopener">PORTFOLIO: MOHD HAZIQ</a>
       </div>
     </div>
   </footer>

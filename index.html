@@ -3,182 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Power Fitness — Strength, HIIT & Athletic Performance Club</title>
-  <meta name="description" content="Modern strength arena, functional HIIT turf, certified personal coaches, and science-backed nutrition tools at Power Fitness." />
+  <title>Power Fitness | Barbell, Conditioning & Athletic Club, Lucknow</title>
+  <meta name="description" content="14,000 sq ft strength floor, competition squat racks, 30-meter sled turf, boxing rigs and coached classes in Vibhuti Khand, Lucknow." />
+  <meta property="og:title" content="Power Fitness Club, Lucknow" />
+  <meta property="og:description" content="Strength, conditioning and coached athletic training open daily from 05:30 to 22:30." />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-row">
+    <div class="wrap header-bar">
       <a href="index.html" class="brand">
-        <span class="brand-mark">PF</span>
-        <span>
-          <span class="brand-name">Power Fitness</span>
-          <span class="brand-sub">Athletic Performance Club</span>
-        </span>
+        <span class="brand-word">Power Fitness</span>
+        <span class="brand-loc">Vibhuti Khand</span>
       </a>
-      <ul class="nav-links" data-nav-links>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="pages/programs.html">Programs & Schedule</a></li>
-        <li><a href="pages/pricing.html">Membership & Trial</a></li>
-        <li><a href="pages/bmi.html">BMI & Macro Calc</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="pages/bmi.html" class="btn btn-ghost-dark btn-sm">Macro Calc</a>
-        <a href="pages/pricing.html" class="btn btn-primary btn-sm">Free 3-Day Pass</a>
-        <button class="menu-toggle" data-menu-toggle aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Club</a></li>
+          <li><a href="pages/programs.html">Timetable</a></li>
+          <li><a href="pages/pricing.html">Membership</a></li>
+          <li><a href="pages/bmi.html">Macro Calc</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="pages/pricing.html#trial" class="btn btn-red btn-sm">3-Day Pass</a>
+        <button type="button" class="mobile-btn" data-mobile-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
       </div>
+    </div>
+    <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
+      <a href="index.html">Club Overview</a>
+      <a href="pages/programs.html">Programs and Weekly Timetable</a>
+      <a href="pages/pricing.html">Membership and 3-Day Pass</a>
+      <a href="pages/bmi.html">BMI and Macro Worksheet</a>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
+    <section class="section-lg rule-heavy bg-white">
+      <div class="wrap hero-grid">
         <div>
-          <span class="tag tag-dark">Open 5:30 AM – 10:30 PM · Vibhuti Khand, Lucknow</span>
-          <h1 class="display-title">Train Like an Athlete. <span>Built for Results.</span></h1>
-          <p class="hero-desc">
-            14,000 sq. ft. of Olympic lifting platforms, sled turf, boxing rigs, and certified strength coaches—designed to make every single session count.
+          <h1 class="h-poster">Strength, conditioning &amp; barbell training.</h1>
+          <p class="hero-sub">
+            Fourteen thousand square feet of calibrated Olympic plates, six competition squat racks, a thirty-meter prowler sled lane and thirty-five coach-led weekly sessions in Vibhuti Khand.
           </p>
-          <div class="hero-cta">
-            <a href="pages/pricing.html" class="btn btn-primary">Claim Free 3-Day Trial Pass →</a>
-            <a href="pages/bmi.html" class="btn btn-ghost-dark">Calculate BMI & Daily Macros</a>
+          <div class="hero-actions">
+            <a href="pages/pricing.html#trial" class="btn btn-red">Issue 3-Day Free Pass</a>
+            <a href="pages/programs.html" class="btn btn-line">View Weekly Timetable</a>
           </div>
-          <div class="hero-metrics">
-            <div><div class="metric-val">14,000</div><div class="metric-lbl">Sq. Ft. Training Floor</div></div>
-            <div><div class="metric-val">35+</div><div class="metric-lbl">Weekly Coach-Led Classes</div></div>
-            <div><div class="metric-val">4.9 ★</div><div class="metric-lbl">920+ Member Reviews</div></div>
+          <div class="spec-strip">
+            <span>MON-SAT 05:30-22:30</span>
+            <span>SUN 07:00-20:00</span>
+            <span>SUMMIT TOWER GROUND, LUCKNOW</span>
           </div>
         </div>
 
-        <aside class="goal-panel">
-          <span class="tag tag-dark">Instant Blueprint</span>
-          <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-top:10px;">Pick Your Primary Goal</h2>
-          <p style="font-size:0.84rem;color:#a1a1aa;margin-top:4px;">Preview the exact weekly training split and coach zone matched to your target.</p>
-          <div class="goal-tabs">
-            <button type="button" class="goal-btn active" data-goal="cut">Fat Loss</button>
-            <button type="button" class="goal-btn" data-goal="bulk">Muscle Gain</button>
-            <button type="button" class="goal-btn" data-goal="athletic">Endurance</button>
+        <aside class="split-box" aria-label="Training split selector">
+          <div class="mono" style="font-size:11px;color:var(--red);font-weight:600;">PROGRAM MATCH</div>
+          <div class="tab-row" role="group" aria-label="Select training focus">
+            <button type="button" class="tab-cell active" data-split="strength">Strength</button>
+            <button type="button" class="tab-cell" data-split="cut">Fat Loss</button>
+            <button type="button" class="tab-cell" data-split="engine">Combat</button>
           </div>
-          <div id="goal-output" class="goal-out" aria-live="polite"></div>
-          <a href="pages/programs.html" class="btn btn-primary" style="width:100%;margin-top:16px;">View Live Weekly Schedule →</a>
+          <div id="split-out" aria-live="polite"></div>
+          <div style="margin-top:24px;">
+            <a href="pages/bmi.html" class="btn btn-black" style="width:100%;">Calculate Calories &amp; Macros</a>
+          </div>
         </aside>
       </div>
     </section>
 
-    <section class="section bg-white">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="tag tag-orange">4 Dedicated Zones</span>
-            <h2 class="section-title">Everything You Need Under One Roof</h2>
-          </div>
-          <a href="pages/programs.html" class="btn btn-outline">Explore All Programs →</a>
+    <section class="section rule-b">
+      <div class="wrap">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px;">
+          <h2 class="h-section">Floor Specifications</h2>
+          <a href="pages/programs.html" class="btn btn-line btn-sm">Inspect Weekly Classes</a>
         </div>
-        <div class="grid-4">
-          <article class="card">
-            <span class="tag tag-orange" style="width:fit-content;">Zone 01</span>
-            <h3 class="card-title">Strength Arena</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">6 competition squat racks, calibrated plates, deadlift platforms & dumbbells up to 60 kg.</p>
-          </article>
-          <article class="card">
-            <span class="tag tag-lime" style="width:fit-content;">Zone 02</span>
-            <h3 class="card-title">HIIT & Sled Turf</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">30-meter sprint turf, prowler sleds, Concept2 rowers, ski-ergs & battle ropes.</p>
-          </article>
-          <article class="card">
-            <span class="tag tag-orange" style="width:fit-content;">Zone 03</span>
-            <h3 class="card-title">Boxing & Combat</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Heavy bags, reflex stations, and coach-led fight-conditioning circuits for peak stamina.</p>
-          </article>
-          <article class="card">
-            <span class="tag tag-lime" style="width:fit-content;">Zone 04</span>
-            <h3 class="card-title">Recovery Lounge</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Infrared steam, percussion therapy guns, mobility mats & monthly InBody scans.</p>
-          </article>
+
+        <div class="spec-table">
+          <div class="spec-row">
+            <h3>Barbell Arena</h3>
+            <span class="mono" style="font-size:13px;color:var(--ink-3);">5,200 SQ FT</span>
+            <p class="muted" style="color:var(--ink-2);">Six competition power racks, deadlift platforms, calibrated steel plates, specialty trap bars and dumbbells from 2.5 kg to 60 kg.</p>
+          </div>
+          <div class="spec-row">
+            <h3>Conditioning Turf</h3>
+            <span class="mono" style="font-size:13px;color:var(--ink-3);">30M LANE</span>
+            <p class="muted" style="color:var(--ink-2);">Heavy push sleds, Concept2 RowErgs, SkiErgs, assault air bikes, plyo boxes and cast-iron kettlebells up to 40 kg.</p>
+          </div>
+          <div class="spec-row">
+            <h3>Combat &amp; Bag Rig</h3>
+            <span class="mono" style="font-size:13px;color:var(--ink-3);">12 STATIONS</span>
+            <p class="muted" style="color:var(--ink-2);">Hanging leather heavy bags, speed balls and evening coach-led boxing conditioning intervals scaled for beginners and regulars.</p>
+          </div>
+          <div class="spec-row">
+            <h3>Recovery &amp; Diagnostics</h3>
+            <span class="mono" style="font-size:13px;color:var(--ink-3);">INBODY 270</span>
+            <p class="muted" style="color:var(--ink-2);">Monthly skeletal muscle and body-fat scans, dry steam room, percussion recovery tools and dedicated stretching turf.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-white rule-b">
+      <div class="wrap">
+        <h2 class="h-section" style="margin-bottom:32px;">Coaching Staff</h2>
+        <div class="spec-table">
+          <div class="spec-row">
+            <h3>Arjun Rawat</h3>
+            <span class="mono" style="font-size:13px;color:var(--red);">CSCS · STRENGTH</span>
+            <p class="muted" style="color:var(--ink-2);">Head of Barbell Programming. National powerlifting finalist specializing in squat, bench and deadlift mechanics.</p>
+          </div>
+          <div class="spec-row">
+            <h3>Vikram Singh</h3>
+            <span class="mono" style="font-size:13px;color:var(--red);">ACE · CONDITIONING</span>
+            <p class="muted" style="color:var(--ink-2);">Leads morning and evening Turf HIIT sessions and 12-week fat-loss coaching for working professionals.</p>
+          </div>
+          <div class="spec-row">
+            <h3>Rhea Kapoor</h3>
+            <span class="mono" style="font-size:13px;color:var(--red);">SPORTS NUTRITION</span>
+            <p class="muted" style="color:var(--ink-2);">Designs practical high-protein Indian meal templates, joint-safe mobility blocks and InBody progress audits.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="tag tag-orange">Certified Team</span>
-            <h2 class="section-title">Coaches Who Actually Track Your Lifts</h2>
-          </div>
+      <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;">
+        <div>
+          <h2 class="h-section">Train on the floor for three days at zero cost.</h2>
+          <p class="muted" style="margin-top:8px;">Includes full floor access, one coached class and an InBody composition scan. No payment card required.</p>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="tag tag-orange" style="width:fit-content;">Head of Strength</span>
-            <h3 class="card-title">Arjun Rawat · CSCS</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Former national powerlifting finalist specializing in barbell mechanics & lean hypertrophy.</p>
-          </div>
-          <div class="card">
-            <span class="tag tag-lime" style="width:fit-content;">Conditioning & Fat Loss</span>
-            <h3 class="card-title">Vikram Singh · ACE</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Led 300+ busy professionals through sustainable 12-week body recomposition transformations.</p>
-          </div>
-          <div class="card">
-            <span class="tag tag-orange" style="width:fit-content;">Mobility & Nutrition</span>
-            <h3 class="card-title">Rhea Kapoor · Sports Nut.</h3>
-            <p style="font-size:0.88rem;color:var(--ink-soft);margin-top:8px;">Builds practical Indian high-protein meal plans and joint-safe athletic mobility routines.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="cta-band">
-          <div>
-            <span class="tag tag-dark">Zero Pressure</span>
-            <h2 class="section-title" style="color:#fff;margin-top:8px;">Test the Floor Free for 3 Full Days</h2>
-            <p style="color:#d4d4d8;margin-top:8px;">Generate an instant trial pass online—includes full gym access, 1 group class, and an InBody composition scan.</p>
-          </div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="pages/pricing.html" class="btn btn-primary">Activate 3-Day Pass →</a>
-            <a href="pages/bmi.html" class="btn btn-ghost-dark">Try Macro Calculator</a>
-          </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="pages/pricing.html#trial" class="btn btn-red">Generate 3-Day Pass</a>
+          <a href="pages/pricing.html" class="btn btn-line">See Membership Rates</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="brand" style="color:#fff;"><span class="brand-mark">PF</span><span><span class="brand-name">Power Fitness</span><span class="brand-sub">Performance Club</span></span></div>
-          <p style="margin-top:12px;font-size:0.86rem;">Strength, HIIT, boxing & evidence-based personal coaching in Lucknow.</p>
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--white);text-transform:uppercase;">Power Fitness</div>
+          <p style="margin-top:12px;font-size:14px;max-width:340px;">
+            Strength, conditioning and coached athletic training club in Vibhuti Khand, Lucknow.
+          </p>
         </div>
-        <div class="footer-col">
-          <h4>Club</h4>
+        <div>
+          <h3>Navigation</h3>
           <ul>
-            <li><a href="pages/programs.html">Weekly Class Schedule</a></li>
-            <li><a href="pages/pricing.html">Membership Plans</a></li>
-            <li><a href="pages/bmi.html">BMI & Macro Calculator</a></li>
+            <li><a href="pages/programs.html">Weekly Timetable</a></li>
+            <li><a href="pages/pricing.html">Membership Rates</a></li>
+            <li><a href="pages/bmi.html">BMI &amp; Macro Calculator</a></li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Hours</h4>
+        <div>
+          <h3>Floor Hours</h3>
           <ul>
-            <li>Mon–Sat: 5:30 AM – 10:30 PM</li>
-            <li>Sunday: 7:00 AM – 8:00 PM</li>
+            <li>Mon to Sat: 05:30 to 22:30</li>
+            <li>Sunday: 07:00 to 20:00</li>
           </ul>
         </div>
-        <div class="footer-col">
-          <h4>Location</h4>
+        <div>
+          <h3>Club Desk</h3>
           <ul>
-            <li>Summit Tower Ground, Vibhuti Khand</li>
-            <li>Gomti Nagar, Lucknow</li>
-            <li>club@powerfitness-demo.in</li>
+            <li>Summit Tower Ground Floor</li>
+            <li>Vibhuti Khand, Lucknow 226010</li>
+            <li>desk@powerfitness-lucknow.example</li>
           </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>© 2026 Power Fitness Club · Interactive Concept Demo</span>
-        <a href="https://mohdhaziq-portfolio.vercel.app" target="_blank" rel="noopener" class="demo-pill">Crafted by Mohd Haziq ↗</a>
+      <div class="footer-bar">
+        <span>POWER FITNESS CLUB (CONCEPT DEMONSTRATION)</span>
+        <a href="https://mohdhaziq-portfolio.vercel.app" target="_blank" rel="noopener">PORTFOLIO: MOHD HAZIQ</a>
       </div>
     </div>
   </footer>

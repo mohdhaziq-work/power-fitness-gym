@@ -1,208 +1,204 @@
 (() => {
-  const toggle = document.querySelector('[data-menu-toggle]');
-  const nav = document.querySelector('[data-nav-links]');
-  if (toggle && nav) {
+  const toggle = document.querySelector('[data-mobile-toggle]');
+  const drawer = document.querySelector('[data-mobile-drawer]');
+  if (toggle && drawer) {
     toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
+      const open = drawer.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
     });
   }
 
-  let toast = document.getElementById('pf-toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'pf-toast';
-    toast.className = 'toast';
-    document.body.appendChild(toast);
+  let status = document.getElementById('pf-status');
+  if (!status) {
+    status = document.createElement('div');
+    status.id = 'pf-status';
+    status.className = 'status-bar';
+    status.setAttribute('role', 'status');
+    document.body.appendChild(status);
   }
   let tId;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
+  function notify(msg) {
+    status.textContent = msg;
+    status.classList.add('show');
     clearTimeout(tId);
-    tId = setTimeout(() => toast.classList.remove('show'), 2500);
+    tId = setTimeout(() => status.classList.remove('show'), 2400);
   }
 
-  // Homepage Goal Recommender
-  const goalOut = document.getElementById('goal-output');
-  if (goalOut) {
-    const GOALS = {
-      cut: { title: 'Metabolic Shred (8 Weeks)', split: '4x HIIT + 2x Full-Body Strength', cals: '−400 kcal/day deficit · High Protein', coach: 'Coach Vikram · Turf & Conditioning Zone' },
-      bulk: { title: 'Hypertrophy Forge (12 Weeks)', split: '5x Push-Pull-Legs Progressive Overload', cals: '+250 kcal lean surplus · 1.8g/kg Protein', coach: 'Coach Arjun · Olympic Lifting Arena' },
-      athletic: { title: 'Hybrid Engine & Mobility', split: '3x Compound Strength + 2x Boxing / Mobility', cals: 'Maintenance Fuel · Hydration Focus', coach: 'Coach Rhea · Functional Performance Lab' },
+  // Homepage Training Split Selector
+  const splitOut = document.getElementById('split-out');
+  if (splitOut) {
+    const SPLITS = {
+      cut: { title: 'Metabolic Conditioning (8 Weeks)', freq: '4x Turf Conditioning + 2x Full-Body Barbell', target: '400 kcal daily deficit, 1.9 g/kg protein', lead: 'Coach Vikram Singh, Conditioning Floor' },
+      strength: { title: 'Barbell Hypertrophy (12 Weeks)', freq: '5x Upper/Lower + Push-Pull Progressive Overload', target: '250 kcal lean surplus, 1.8 g/kg protein', lead: 'Coach Arjun Rawat, Strength Arena' },
+      engine: { title: 'Hybrid Strength & Combat', freq: '3x Compound Lifting + 2x Boxing / Mobility', target: 'Maintenance calories with electrolyte tracking', lead: 'Coach Rhea Kapoor, Performance Lab' },
     };
-    function renderGoal(key) {
-      const g = GOALS[key];
-      if (!g) return;
-      goalOut.innerHTML = `
-        <strong style="font-family:var(--font-display);font-size:1.15rem;color:#fb923c;">${g.title}</strong>
-        <p style="font-size:0.86rem;color:#d4d4d8;margin-top:6px;"><strong>Weekly Split:</strong> ${g.split}</p>
-        <p style="font-size:0.84rem;color:#a1a1aa;margin-top:4px;"><strong>Nutrition:</strong> ${g.cals}</p>
-        <p style="font-size:0.82rem;color:#84cc16;margin-top:8px;font-weight:600;">${g.coach}</p>
+    function showSplit(k) {
+      const s = SPLITS[k];
+      if (!s) return;
+      splitOut.innerHTML = `
+        <h3 class="h-sub" style="margin-top:16px;">${s.title}</h3>
+        <dl style="margin-top:16px;display:grid;gap:8px;font-size:14px;">
+          <div><dt class="mono" style="font-size:11px;color:var(--ink-3);">WEEKLY SPLIT</dt><dd>${s.freq}</dd></div>
+          <div><dt class="mono" style="font-size:11px;color:var(--ink-3);">NUTRITION GUIDE</dt><dd>${s.target}</dd></div>
+          <div><dt class="mono" style="font-size:11px;color:var(--ink-3);">LEAD COACH</dt><dd>${s.lead}</dd></div>
+        </dl>
       `;
     }
-    document.querySelectorAll('[data-goal]').forEach((b) => b.addEventListener('click', () => {
-      document.querySelectorAll('[data-goal]').forEach((x) => x.classList.remove('active'));
+    document.querySelectorAll('[data-split]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-split]').forEach((x) => x.classList.remove('active'));
       b.classList.add('active');
-      renderGoal(b.getAttribute('data-goal'));
+      showSplit(b.getAttribute('data-split'));
     }));
-    renderGoal('cut');
+    showSplit('strength');
   }
 
-  // Programs Weekly Schedule Filter + Reserve Toggle
-  const schedList = document.getElementById('schedule-list');
-  if (schedList) {
-    const CLASSES = [
-      { id: 'c1', day: 'Mon', time: '06:30 AM', name: 'Barbell Strength Foundations', cat: 'Strength', coach: 'Arjun Rawat', spots: 4, dur: '60 min' },
-      { id: 'c2', day: 'Mon', time: '06:00 PM', name: 'Metcon Turf HIIT 45', cat: 'HIIT', coach: 'Vikram Singh', spots: 6, dur: '45 min' },
-      { id: 'c3', day: 'Tue', time: '07:00 AM', name: 'Athletic Mobility & Flow', cat: 'Mobility', coach: 'Rhea Kapoor', spots: 8, dur: '50 min' },
-      { id: 'c4', day: 'Tue', time: '07:00 PM', name: 'Boxing Conditioning & Bag Work', cat: 'Boxing', coach: 'Kabir Khan', spots: 3, dur: '55 min' },
-      { id: 'c5', day: 'Wed', time: '06:30 AM', name: 'Upper/Lower Hypertrophy Lab', cat: 'Strength', coach: 'Arjun Rawat', spots: 5, dur: '60 min' },
-      { id: 'c6', day: 'Thu', time: '06:30 PM', name: 'Sled & Kettlebell Engine', cat: 'HIIT', coach: 'Vikram Singh', spots: 7, dur: '45 min' },
-      { id: 'c7', day: 'Fri', time: '07:00 PM', name: 'Fight Fit Boxing Circuit', cat: 'Boxing', coach: 'Kabir Khan', spots: 5, dur: '55 min' },
-      { id: 'c8', day: 'Sat', time: '08:30 AM', name: 'Saturday Team Turf Burn', cat: 'HIIT', coach: 'Vikram & Rhea', spots: 9, dur: '60 min' },
-      { id: 'c9', day: 'Sun', time: '09:00 AM', name: 'Deep Stretch & Recovery Yoga', cat: 'Mobility', coach: 'Rhea Kapoor', spots: 11, dur: '60 min' },
+  // Timetable on Programs page
+  const ttEl = document.getElementById('club-timetable');
+  if (ttEl) {
+    const SESSIONS = [
+      { id: 's1', day: 'Mon', time: '06:30', title: 'Barbell Strength Foundations', cat: 'Strength', coach: 'Arjun Rawat', dur: '60 min', spots: 4 },
+      { id: 's2', day: 'Mon', time: '18:00', title: 'Turf Conditioning 45', cat: 'HIIT', coach: 'Vikram Singh', dur: '45 min', spots: 6 },
+      { id: 's3', day: 'Tue', time: '07:00', title: 'Joint Mobility & Floor Flow', cat: 'Mobility', coach: 'Rhea Kapoor', dur: '50 min', spots: 8 },
+      { id: 's4', day: 'Tue', time: '19:00', title: 'Heavy Bag & Footwork', cat: 'Boxing', coach: 'Kabir Khan', dur: '55 min', spots: 3 },
+      { id: 's5', day: 'Wed', time: '06:30', title: 'Upper/Lower Hypertrophy Block', cat: 'Strength', coach: 'Arjun Rawat', dur: '60 min', spots: 5 },
+      { id: 's6', day: 'Thu', time: '18:30', title: 'Prowler Sled & Kettlebell Circuit', cat: 'HIIT', coach: 'Vikram Singh', dur: '45 min', spots: 7 },
+      { id: 's7', day: 'Fri', time: '19:00', title: 'Boxing Conditioning Intervals', cat: 'Boxing', coach: 'Kabir Khan', dur: '55 min', spots: 5 },
+      { id: 's8', day: 'Sat', time: '08:30', title: 'Saturday Partner Turf Session', cat: 'HIIT', coach: 'Vikram Singh', dur: '60 min', spots: 9 },
+      { id: 's9', day: 'Sun', time: '09:00', title: 'Recovery Stretch & Breathwork', cat: 'Mobility', coach: 'Rhea Kapoor', dur: '60 min', spots: 11 },
     ];
     let fDay = 'All';
     let fCat = 'All';
-    const booked = new Set();
+    const reserved = new Set();
 
-    function renderSched() {
-      const items = CLASSES.filter((c) => (fDay === 'All' || c.day === fDay) && (fCat === 'All' || c.cat === fCat));
-      if (!items.length) {
-        schedList.innerHTML = '<div class="class-row"><p style="color:var(--ink-muted);">No sessions on this filter—switch day or workout type.</p></div>';
+    function renderTT() {
+      const list = SESSIONS.filter((s) => (fDay === 'All' || s.day === fDay) && (fCat === 'All' || s.cat === fCat));
+      if (!list.length) {
+        ttEl.innerHTML = '<div class="tt-row"><span class="muted">No scheduled classes match this filter.</span></div>';
         return;
       }
-      schedList.innerHTML = items.map((c) => {
-        const isBooked = booked.has(c.id);
+      ttEl.innerHTML = list.map((s) => {
+        const isRes = reserved.has(s.id);
         return `
-          <div class="class-row">
-            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
-              <div>
-                <span class="tag tag-orange">${c.day}</span>
-                <div class="class-time" style="margin-top:4px;">${c.time}</div>
-              </div>
-              <div>
-                <strong style="font-size:1.04rem;display:block;">${c.name}</strong>
-                <span style="font-size:0.84rem;color:var(--ink-muted);">${c.cat} · ${c.dur} · Coach ${c.coach} · ${isBooked ? c.spots - 1 : c.spots} spots left</span>
-              </div>
+          <div class="tt-row">
+            <div class="mono"><strong>${s.day}</strong> ${s.time}</div>
+            <div>
+              <strong>${s.title}</strong>
+              <div class="muted" style="font-size:13px;">${s.cat} · ${s.dur} · Coach ${s.coach}</div>
             </div>
-            <button type="button" class="btn btn-sm ${isBooked ? 'btn-dark' : 'btn-primary'}" data-book="${c.id}">
-              ${isBooked ? 'Spot Reserved ✓' : 'Reserve Spot'}
+            <div class="mono" style="font-size:12px;">${isRes ? s.spots - 1 : s.spots} spots open</div>
+            <button type="button" class="btn btn-sm ${isRes ? 'btn-red' : 'btn-line'}" data-res="${s.id}">
+              ${isRes ? 'Reserved' : 'Reserve spot'}
             </button>
           </div>
         `;
       }).join('');
     }
 
-    schedList.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-book]');
+    ttEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-res]');
       if (!btn) return;
-      const id = btn.getAttribute('data-book');
-      if (booked.has(id)) { booked.delete(id); showToast('Reservation released'); }
-      else { booked.add(id); showToast('Class spot reserved for your trial!'); }
-      renderSched();
+      const id = btn.getAttribute('data-res');
+      if (reserved.has(id)) { reserved.delete(id); notify('Spot released.'); }
+      else { reserved.add(id); notify('Class spot reserved.'); }
+      renderTT();
     });
     document.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-day]').forEach((x) => x.classList.remove('active'));
-      b.classList.add('active'); fDay = b.getAttribute('data-day'); renderSched();
+      b.classList.add('active'); fDay = b.getAttribute('data-day'); renderTT();
     }));
     document.querySelectorAll('[data-cat]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-cat]').forEach((x) => x.classList.remove('active'));
-      b.classList.add('active'); fCat = b.getAttribute('data-cat'); renderSched();
+      b.classList.add('active'); fCat = b.getAttribute('data-cat'); renderTT();
     }));
-    renderSched();
+    renderTT();
   }
 
-  // Pricing Billing Toggle + Free 3-Day Trial Pass
-  const billingBtns = document.querySelectorAll('[data-billing]');
-  if (billingBtns.length) {
+  // Membership Billing Cycle + 3-Day Pass
+  const cycleBtns = document.querySelectorAll('[data-cycle]');
+  if (cycleBtns.length) {
     const RATES = {
-      monthly:   { starter: 1999, pro: 3299, elite: 5999, note: 'Billed monthly · Cancel anytime' },
-      quarterly: { starter: 1699, pro: 2799, elite: 5199, note: 'Billed quarterly · Save 15%' },
-      annual:    { starter: 1399, pro: 2299, elite: 4299, note: 'Billed annually · Save 30% + Free InBody Scan' },
+      monthly:   { a: 1999, b: 3299, c: 5999, note: 'Billed monthly, 30-day notice' },
+      quarterly: { a: 1699, b: 2799, c: 5199, note: 'Billed quarterly (15% lower)' },
+      annual:    { a: 1399, b: 2299, c: 4299, note: 'Billed annually (30% lower)' },
     };
-    function updateBilling(cycle) {
-      const r = RATES[cycle];
-      document.getElementById('p-starter').textContent = `₹${r.starter.toLocaleString('en-IN')}`;
-      document.getElementById('p-pro').textContent = `₹${r.pro.toLocaleString('en-IN')}`;
-      document.getElementById('p-elite').textContent = `₹${r.elite.toLocaleString('en-IN')}`;
-      document.querySelectorAll('[data-billing-note]').forEach((el) => { el.textContent = r.note; });
+    function setCycle(c) {
+      const r = RATES[c];
+      document.getElementById('rate-a').textContent = `INR ${r.a.toLocaleString('en-IN')}`;
+      document.getElementById('rate-b').textContent = `INR ${r.b.toLocaleString('en-IN')}`;
+      document.getElementById('rate-c').textContent = `INR ${r.c.toLocaleString('en-IN')}`;
+      document.querySelectorAll('[data-cycle-note]').forEach((el) => { el.textContent = r.note; });
     }
-    billingBtns.forEach((b) => b.addEventListener('click', () => {
-      billingBtns.forEach((x) => x.classList.remove('active'));
+    cycleBtns.forEach((b) => b.addEventListener('click', () => {
+      cycleBtns.forEach((x) => x.classList.remove('active'));
       b.classList.add('active');
-      updateBilling(b.getAttribute('data-billing'));
+      setCycle(b.getAttribute('data-cycle'));
     }));
-    updateBilling('quarterly');
+    setCycle('quarterly');
   }
 
-  const trialForm = document.getElementById('trial-form');
-  if (trialForm) {
-    let passCopy = '';
-    trialForm.addEventListener('submit', (e) => {
+  const passForm = document.getElementById('pass-form');
+  if (passForm) {
+    let slipStr = '';
+    passForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('tr-name').value.trim();
-      const goal = document.getElementById('tr-goal').value;
-      const slot = document.getElementById('tr-slot').value;
-      const code = 'PF-PASS-' + Math.floor(1000 + Math.random() * 9000);
-      document.getElementById('tr-code').textContent = code;
-      document.getElementById('tr-details').innerHTML = `
-        <strong>Member:</strong> ${name}<br>
-        <strong>Focus:</strong> ${goal} · <strong>Preferred Slot:</strong> ${slot}<br>
-        <strong>Access:</strong> 3 Consecutive Days Full Gym + 1 Group HIIT/Boxing Class + Free InBody Scan
+      const name = document.getElementById('p-name').value.trim();
+      const focus = document.getElementById('p-focus').value;
+      const windowSlot = document.getElementById('p-window').value;
+      const code = 'PF-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('pass-code').textContent = code;
+      document.getElementById('pass-body').innerHTML = `
+        <strong>Guest:</strong> ${name}<br>
+        <strong>Training Focus:</strong> ${focus}<br>
+        <strong>Preferred Floor Hours:</strong> ${windowSlot}<br>
+        <strong>Includes:</strong> 3 consecutive days full floor access, 1 group class and 1 InBody scan
       `;
-      passCopy = `Power Fitness 3-Day Free Trial Pass\nCode: ${code}\nName: ${name}\nGoal: ${goal}\nSlot: ${slot}\nClub: Vibhuti Khand Athletic Hub, Lucknow`;
-      document.getElementById('tr-pass').classList.add('show');
-      showToast(`3-Day Pass ${code} activated!`);
+      slipStr = `Power Fitness 3-Day Trial Pass\nCode: ${code}\nGuest: ${name}\nFocus: ${focus}\nHours: ${windowSlot}\nSummit Tower Ground, Vibhuti Khand, Lucknow`;
+      document.getElementById('pass-slip').classList.add('show');
+      notify(`Pass ${code} issued.`);
     });
-    document.getElementById('copy-tr-btn')?.addEventListener('click', () => {
-      if (passCopy) navigator.clipboard?.writeText(passCopy).then(() => showToast('Trial pass copied!'));
+    document.getElementById('copy-pass')?.addEventListener('click', () => {
+      if (slipStr) navigator.clipboard?.writeText(slipStr).then(() => notify('Pass copied to clipboard.'));
     });
   }
 
-  // BMI, BMR, TDEE & Macro Calculator
-  const bmiForm = document.getElementById('bmi-form');
-  if (bmiForm) {
-    function computeFitness() {
-      const gender = document.getElementById('f-gender').value;
-      const age = Math.max(14, Math.min(85, Number(document.getElementById('f-age').value) || 24));
-      const heightCm = Math.max(120, Math.min(230, Number(document.getElementById('f-height').value) || 174));
-      const weightKg = Math.max(35, Math.min(200, Number(document.getElementById('f-weight').value) || 70));
-      const activity = Number(document.getElementById('f-activity').value) || 1.55;
-      const goal = document.getElementById('f-goal').value;
+  // BMI, BMR & Macro Worksheet
+  const macroForm = document.getElementById('macro-form');
+  if (macroForm) {
+    function compute() {
+      const sex = document.getElementById('m-sex').value;
+      const age = Math.max(14, Math.min(85, Number(document.getElementById('m-age').value) || 24));
+      const hCm = Math.max(120, Math.min(230, Number(document.getElementById('m-height').value) || 175));
+      const wKg = Math.max(35, Math.min(200, Number(document.getElementById('m-weight').value) || 72));
+      const act = Number(document.getElementById('m-act').value) || 1.55;
+      const goal = document.getElementById('m-goal').value;
 
-      const hM = heightCm / 100;
-      const bmi = weightKg / (hM * hM);
-      let cat = 'Healthy Range', rec = 'Hypertrophy Forge or Hybrid Engine';
-      if (bmi < 18.5) { cat = 'Underweight'; rec = 'Hypertrophy Forge (Lean Surplus)'; }
-      else if (bmi >= 25 && bmi < 30) { cat = 'Overweight'; rec = 'Metabolic Shred (HIIT + Strength)'; }
-      else if (bmi >= 30) { cat = 'High BMI Zone'; rec = 'Guided Fat-Loss & Low-Impact Strength'; }
+      const hM = hCm / 100;
+      const bmi = wKg / (hM * hM);
+      let band = 'Healthy Range', track = 'Barbell Hypertrophy or Hybrid Strength';
+      if (bmi < 18.5) { band = 'Underweight'; track = 'Barbell Hypertrophy (Lean Surplus)'; }
+      else if (bmi >= 25 && bmi < 30) { band = 'Above Standard Range'; track = 'Metabolic Conditioning (Turf + Lifting)'; }
+      else if (bmi >= 30) { band = 'High BMI Range'; track = 'Coached Conditioning and Low-Impact Strength'; }
 
-      // Mifflin-St Jeor BMR
-      const bmr = Math.round(10 * weightKg + 6.25 * heightCm - 5 * age + (gender === 'male' ? 5 : -161));
-      const tdee = Math.round(bmr * activity);
-      const targetCals = goal === 'cut' ? Math.max(1300, tdee - 450) : goal === 'bulk' ? tdee + 300 : tdee;
-      const proteinG = Math.round(weightKg * (goal === 'cut' ? 2.0 : 1.8));
-      const fatG = Math.round((targetCals * 0.25) / 9);
-      const carbsG = Math.max(60, Math.round((targetCals - proteinG * 4 - fatG * 9) / 4));
+      const bmr = Math.round(10 * wKg + 6.25 * hCm - 5 * age + (sex === 'male' ? 5 : -161));
+      const tdee = Math.round(bmr * act);
+      const target = goal === 'cut' ? Math.max(1300, tdee - 450) : goal === 'bulk' ? tdee + 300 : tdee;
+      const protein = Math.round(wKg * (goal === 'cut' ? 2.0 : 1.8));
+      const fat = Math.round((target * 0.25) / 9);
+      const carbs = Math.max(60, Math.round((target - protein * 4 - fat * 9) / 4));
 
-      document.getElementById('res-bmi').textContent = bmi.toFixed(1);
-      document.getElementById('res-cat').textContent = cat;
-      const pct = Math.max(4, Math.min(96, ((bmi - 15) / 22) * 100));
-      document.getElementById('bmi-needle').style.left = `${pct}%`;
-
-      document.getElementById('res-bmr').textContent = `${bmr.toLocaleString('en-IN')} kcal`;
-      document.getElementById('res-tdee').textContent = `${tdee.toLocaleString('en-IN')} kcal`;
-      document.getElementById('res-target').textContent = `${targetCals.toLocaleString('en-IN')} kcal / day`;
-      document.getElementById('m-protein').textContent = `${proteinG}g`;
-      document.getElementById('m-carbs').textContent = `${carbsG}g`;
-      document.getElementById('m-fat').textContent = `${fatG}g`;
-      document.getElementById('res-rec').textContent = `Recommended Club Track: ${rec}`;
+      document.getElementById('out-bmi').textContent = bmi.toFixed(1);
+      document.getElementById('out-band').textContent = band;
+      document.getElementById('bmi-mark').style.left = `${Math.max(4, Math.min(96, ((bmi - 15) / 22) * 100))}%`;
+      document.getElementById('out-bmr').textContent = `${bmr.toLocaleString('en-IN')} kcal`;
+      document.getElementById('out-tdee').textContent = `${tdee.toLocaleString('en-IN')} kcal`;
+      document.getElementById('out-target').textContent = `${target.toLocaleString('en-IN')} kcal / day`;
+      document.getElementById('out-pro').textContent = `${protein}g`;
+      document.getElementById('out-carb').textContent = `${carbs}g`;
+      document.getElementById('out-fat').textContent = `${fat}g`;
+      document.getElementById('out-track').textContent = `Suggested track: ${track}`;
     }
-
-    bmiForm.addEventListener('submit', (e) => { e.preventDefault(); computeFitness(); showToast('Metrics updated!'); });
-    bmiForm.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', computeFitness));
-    computeFitness();
+    macroForm.addEventListener('submit', (e) => { e.preventDefault(); compute(); notify('Worksheet updated.'); });
+    macroForm.querySelectorAll('input, select').forEach((el) => el.addEventListener('input', compute));
+    compute();
   }
 })();
